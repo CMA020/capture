@@ -4,22 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="73a85d21-6bc5-4a3c-b194-a9a30dfb54f5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/delelte.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hue.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/merge.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mma.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mma2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mma_nos.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mma_nos_mer.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/multi.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/text_t.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/yolo_test.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/capture.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/capture.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="73a85d21-6bc5-4a3c-b194-a9a30dfb54f5" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
