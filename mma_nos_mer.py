@@ -21,7 +21,7 @@ from mmaction.apis import init_recognizer
 
 stack1 = deque(maxlen=225)
 model = YOLO(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/P_1920_30_3.pt'))
-cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
+#cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
 # cap = cv2.VideoCapture(0)
 
 
@@ -100,7 +100,7 @@ def show_results():
     # Get the camera frame rate
     fps = 15
     out = None
-    stack1 = deque(maxlen=225)
+    stack1 = deque(maxlen=90)
     fourcc = cv2.VideoWriter_fourcc(*"XVID")  # Use XVID codec
     output_directory = os.path.expanduser("~/buffer")
     os.makedirs(output_directory, exist_ok=True)
@@ -131,7 +131,7 @@ def show_results():
             width = int(first_video.get(3))
             height = int(first_video.get(4))
 
-            out = cv2.VideoWriter(output_file, fourcc, frame_rate, (width, height))
+            out = cv2.VideoWriter(os.path.join(folder_path, output_file), fourcc, frame_rate, (width, height))
 
             # Iterate through each video file, read frames, and write them to the output video
             for video_file in video_files:
@@ -343,7 +343,7 @@ def main():
         cfg.merge_from_dict(args.cfg_options)
 
     # Build the recognizer from a config file and checkpoint file/url
-    model = init_recognizer(cfg, os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/epoch_12l.pth')
+    model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_14_20_T.pth')
                             , device=args.device)
     # camera = cv2.VideoCapture(args.camera_id)
     data = dict(img_shape=None, modality='RGB', label=-1)

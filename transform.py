@@ -32,7 +32,7 @@ def change_hue(video_path, output_path, hue_delta):
 
 if __name__ == "__main__":
   # Get the path to the folder containing the video files.
-  video_folder_path = os.path.expanduser("~/train")
+  video_folder_path = os.path.expanduser("~/vids")
 
   # Get a list of all the video files in the folder.
   video_files = os.listdir(video_folder_path)
@@ -47,9 +47,9 @@ if __name__ == "__main__":
     # Check if the video file has a file extension.
     if file_extension:
       # Generate a new output file name.
-      output_file_name = str(int(file_name) + 37) + file_extension
-      output_path = os.path.join(os.path.expanduser("~/train_conv"), output_file_name)
+      output_file_name = str(int(file_name) + 27) + file_extension
+      output_path = os.path.join(os.path.expanduser("~/vids1"), output_file_name)
 
-      change_hue(video_path, output_path, 126)
+      change_hue(video_path, output_path, 104)
     else:
       print("Skipping video file", video_file, "because it does not have a file extension.")
