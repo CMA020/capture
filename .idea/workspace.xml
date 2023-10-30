@@ -5,16 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73a85d21-6bc5-4a3c-b194-a9a30dfb54f5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/contrast.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/drive.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mma_mer_q.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/name_change.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/socket_com_serv.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/text.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/text_changer.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mma_nos_mer.py" beforeDir="false" afterPath="$PROJECT_DIR$/mma_nos_mer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/train_video.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/name_change.py" beforeDir="false" afterPath="$PROJECT_DIR$/name_change.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/transform.py" beforeDir="false" afterPath="$PROJECT_DIR$/transform.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
