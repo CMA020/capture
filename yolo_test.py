@@ -74,4 +74,5 @@ def camera1():
 
 
 if __name__ == '__main__':
+    # s = multiprocessing.Process(target=quit, args=(queue,))
     camera1()

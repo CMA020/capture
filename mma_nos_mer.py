@@ -7,7 +7,7 @@ import argparse
 import time
 from collections import deque
 from operator import itemgetter
-
+global frame
 from threading import Thread
 
 out = None
@@ -22,8 +22,8 @@ from mmaction.apis import init_recognizer
 stack1 = deque(maxlen=225)
 model = YOLO(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/P_1920_30_3.pt'))
 #cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
-# cap = cv2.VideoCapture(0)
-
+cap = cv2.VideoCapture(0)
+frame_counter =0
 
 img = cv2.imread(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/1.png'))
 
@@ -85,12 +85,14 @@ def parse_args():
 
 
 def show_results():
+    global img
     a=0
     flag=0
     msg = "he"
     t=0
     print('Press "Esc", "q" or "Q" to exit')
-    cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
+    #cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
+    #cap = cv2.VideoCapture(0)
     text_info = {}
     cur_time = time.time()
     width = 1920
@@ -104,7 +106,7 @@ def show_results():
     fourcc = cv2.VideoWriter_fourcc(*"XVID")  # Use XVID codec
     output_directory = os.path.expanduser("~/buffer")
     os.makedirs(output_directory, exist_ok=True)
-
+    frame_counter = 0
     # Generate a unique file name for the output video
     # output_filename = "buffer_video.mkv"
     # output_path = os.path.join(output_directory, output_filename)
@@ -114,150 +116,153 @@ def show_results():
     while True:
         
         ret, frame = cap.read()
-        if not ret:
+        frame_counter += 1  # Increment the frame counter
+        img=frame
+        # Process the frame only when the counter is divisible by 3
+        if frame_counter % 3 == 0:
+            if not ret:
 
-            folder_path = os.path.expanduser("~/buffer")
-            output_file = 'output_video.mkv'
+                folder_path = os.path.expanduser("~/buffer")
+                output_file = 'output_video.mkv'
 
-            # Get a list of video files in the folder
-            video_files = [f for f in os.listdir(folder_path) if f.endswith('.mkv')]
+                # Get a list of video files in the folder
+                video_files = [f for f in os.listdir(folder_path) if f.endswith('.mkv')]
 
-            # Initialize the video writer
-            fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Codec for the output video (you can change it if needed)
-            frame_rate = 15  # Adjust this as per your requirements
+                # Initialize the video writer
+                fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Codec for the output video (you can change it if needed)
+                frame_rate = 15  # Adjust this as per your requirements
 
-            # Get the first video's resolution
-            first_video = cv2.VideoCapture(os.path.join(folder_path, video_files[0]))
-            width = int(first_video.get(3))
-            height = int(first_video.get(4))
+                # Get the first video's resolution
+                first_video = cv2.VideoCapture(os.path.join(folder_path, video_files[0]))
+                width = int(first_video.get(3))
+                height = int(first_video.get(4))
 
-            out = cv2.VideoWriter(os.path.join(folder_path, output_file), fourcc, frame_rate, (width, height))
+                out = cv2.VideoWriter(os.path.join(folder_path, output_file), fourcc, frame_rate, (width, height))
 
-            # Iterate through each video file, read frames, and write them to the output video
-            for video_file in video_files:
-                video = cv2.VideoCapture(os.path.join(folder_path, video_file))
+                # Iterate through each video file, read frames, and write them to the output video
+                for video_file in video_files:
+                    video = cv2.VideoCapture(os.path.join(folder_path, video_file))
 
-                while True:
-                    ret, frame = video.read()
-                    if not ret:
-                        break
+                    while True:
+                        ret, frame = video.read()
+                        if not ret:
+                            break
 
-                    out.write(frame)
+                        out.write(frame)
 
-                video.release()
+                    video.release()
 
-            out.release()
-            cv2.destroyAllWindows()
-            break
+                out.release()
+                cv2.destroyAllWindows()
+                break
+
+            frame_queue.append(np.array(frame[:, :, ::-1]))
+            stack1.append(frame)
+            if len(result_queue) != 0:
+                text_info = {}
+                results = result_queue.popleft()
+                for i, result in enumerate(results):
+                    selected_label, score = result
+                    if selected_label == "goal":
+                        if score < threshold:
+                            msg = "no goal"
+                            break
+                        location = (0, 40 + i * 20)
+                        text = selected_label + ': ' + str(round(score * 100, 2))
+                        text_info[location] = text
+                        cv2.putText(frame, text, location, FONTFACE, FONTSCALE,
+                                    FONTCOLOR, THICKNESS, LINETYPE)
+                        msg = text
 
 
-        frame_queue.append(np.array(frame[:, :, ::-1]))
-        stack1.append(frame)
-        if len(result_queue) != 0:
-            text_info = {}
-            results = result_queue.popleft()
-            for i, result in enumerate(results):
-                selected_label, score = result
-                if selected_label == "goal":
-                    if score < threshold:
-                        msg = "no goal"
-                        break
-                    location = (0, 40 + i * 20)
-                    text = selected_label + ': ' + str(round(score * 100, 2))
-                    text_info[location] = text
+
+
+            elif len(text_info) != 0:
+                for location, text in text_info.items():
                     cv2.putText(frame, text, location, FONTFACE, FONTSCALE,
                                 FONTCOLOR, THICKNESS, LINETYPE)
-                    msg = text
 
-
-
-
-        elif len(text_info) != 0:
-            for location, text in text_info.items():
-                cv2.putText(frame, text, location, FONTFACE, FONTSCALE,
-                            FONTCOLOR, THICKNESS, LINETYPE)
-
-        else:
-            cv2.putText(frame, msg, (0, 40), FONTFACE, FONTSCALE, MSGCOLOR,
-                        THICKNESS, LINETYPE)
-        #print(msg)
-
-        if flag ==0:
-            numeric_part = re.search(r'\d+\.\d+', msg)
-            print(msg)
-            print(len(stack1))
-            if numeric_part:
-                result = float(numeric_part.group())
-                print(result)
-                if result < 70:
-                    print("printing no")
-                elif result > 72:
-                    time.sleep(0.5)
-                    t=time.time()
-                    print("buffering")
-                    n += 1  # Increment the filename counter
-                    output_filename = f"{n}.mkv"
-                    output_path = os.path.join(output_directory, output_filename)
-                    out = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
-
-                    for frame in stack1:
-                        out.write(frame)
-                    out.release()
-                    #cv2.waitKey(10)
-                    flag=1
             else:
-                print("g.")
-        cv2.imshow('camera', frame)
-        ch=cv2.waitKey(1)
-        print(flag)
-        if (time.time() - t >= 10):
-            flag = 0
-        #time.sleep(0.01)
-        # if ch == 27 or ch == ord('q') or ch == ord('Q'):
-        #
-        #     folder_path = os.path.expanduser("~/buffer")
-        #     output_file = 'output_video.mp4'
-        #
-        #     # Get a list of video files in the folder
-        #     video_files = [f for f in os.listdir(folder_path) if f.endswith('.mkv')]
-        #
-        #     # Initialize the video writer
-        #     fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Codec for the output video (you can change it if needed)
-        #     frame_rate = 15  # Adjust this as per your requirements
-        #
-        #     # Get the first video's resolution
-        #     first_video = cv2.VideoCapture(os.path.join(folder_path, video_files[0]))
-        #     width = int(first_video.get(3))
-        #     height = int(first_video.get(4))
-        #
-        #     out = cv2.VideoWriter(output_file, fourcc, frame_rate, (width, height))
-        #
-        #     # Iterate through each video file, read frames, and write them to the output video
-        #     for video_file in video_files:
-        #         video = cv2.VideoCapture(os.path.join(folder_path, video_file))
-        #
-        #         while True:
-        #             ret, frame = video.read()
-        #             if not ret:
-        #                 break
-        #
-        #             out.write(frame)
-        #
-        #         video.release()
-        #
-        #     out.release()
-        #     cv2.destroyAllWindows()
-        #
-        #
-        #     break
+                cv2.putText(frame, msg, (0, 40), FONTFACE, FONTSCALE, MSGCOLOR,
+                            THICKNESS, LINETYPE)
+            # print(msg)
 
+            if flag == 0:
+                numeric_part = re.search(r'\d+\.\d+', msg)
+                print(msg)
+                print(len(stack1))
+                if numeric_part:
+                    result = float(numeric_part.group())
+                    print(result)
 
-        if drawing_fps > 0:
-            # add a limiter for actual drawing fps <= drawing_fps
-            sleep_time = 1 / drawing_fps - (time.time() - cur_time)
-            if sleep_time > 0:
-                time.sleep(sleep_time)
-            cur_time = time.time()
+                    if result < 70:
+                        print("printing no")
+                    elif result > 72:
+                        time.sleep(0.5)
+                        t = time.time()
+                        print("buffering")
+                        n += 1  # Increment the filename counter
+                        output_filename = f"{n}.mkv"
+                        output_path = os.path.join(output_directory, output_filename)
+                        out = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
+
+                        for frame in stack1:
+                            out.write(frame)
+                        out.release()
+                        # cv2.waitKey(10)
+                        flag = 1
+                else:
+                    print("g.")
+            cv2.imshow('camera', frame)
+            ch = cv2.waitKey(1)
+            print(flag)
+            if (time.time() - t >= 10):
+                flag = 0
+            # time.sleep(0.01)
+            # if ch == 27 or ch == ord('q') or ch == ord('Q'):
+            #
+            #     folder_path = os.path.expanduser("~/buffer")
+            #     output_file = 'output_video.mp4'
+            #
+            #     # Get a list of video files in the folder
+            #     video_files = [f for f in os.listdir(folder_path) if f.endswith('.mkv')]
+            #
+            #     # Initialize the video writer
+            #     fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Codec for the output video (you can change it if needed)
+            #     frame_rate = 15  # Adjust this as per your requirements
+            #
+            #     # Get the first video's resolution
+            #     first_video = cv2.VideoCapture(os.path.join(folder_path, video_files[0]))
+            #     width = int(first_video.get(3))
+            #     height = int(first_video.get(4))
+            #
+            #     out = cv2.VideoWriter(output_file, fourcc, frame_rate, (width, height))
+            #
+            #     # Iterate through each video file, read frames, and write them to the output video
+            #     for video_file in video_files:
+            #         video = cv2.VideoCapture(os.path.join(folder_path, video_file))
+            #
+            #         while True:
+            #             ret, frame = video.read()
+            #             if not ret:
+            #                 break
+            #
+            #             out.write(frame)
+            #
+            #         video.release()
+            #
+            #     out.release()
+            #     cv2.destroyAllWindows()
+            #
+            #
+            #     break
+
+            if drawing_fps > 0:
+                # add a limiter for actual drawing fps <= drawing_fps
+                sleep_time = 1 / drawing_fps - (time.time() - cur_time)
+                if sleep_time > 0:
+                    time.sleep(sleep_time)
+                cur_time = time.time()
 
 
 def inference():
