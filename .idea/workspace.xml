@@ -5,12 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73a85d21-6bc5-4a3c-b194-a9a30dfb54f5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mma_yol.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/yolo_imp.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/yolo_mul.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/vid_inf_mul.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mma_nos_mer.py" beforeDir="false" afterPath="$PROJECT_DIR$/mma_nos_mer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yolo_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/yolo_test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict10/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict11/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict12/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict13/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict14/bus.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict14/zidane.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict15/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict16/bus.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict17/bus.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict17/zidane.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict18/bus.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict18/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict18/zidane.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict19/bus.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict19/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict19/zidane.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict2/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict20/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict21/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict5/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict6/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict7/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict8/image0.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runs/detect/predict9/image0.jpg" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,16 +57,16 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/home/cma/Whitner_det"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/cma/capture&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="Python.capture6">
+}</component>
+  <component name="RunManager">
     <configuration name="capture6" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="capture" />
       <option name="INTERPRETER_OPTIONS" value="" />
