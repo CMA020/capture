@@ -8,7 +8,7 @@ if os.path.exists(folder_path) and os.path.isdir(folder_path):
         if os.path.isfile(old_name):
             file_name, file_extension = os.path.splitext(filename)
             try:
-                new_number = int(file_name) + 501
+                new_number = int(file_name) + 580
                 new_name = os.path.join(folder_path, str(new_number) + file_extension)
                 os.rename(old_name, new_name)
                 print(f'Renamed: {old_name} to {new_name}')

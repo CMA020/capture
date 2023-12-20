@@ -113,20 +113,21 @@ def main():
     while True:
         args = parse_args()
 
-        cfg = Config.fromfile(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/demo_config.py'))
+
+        cfg = Config.fromfile(os.path.expanduser('~/MMA_2/c_files/demo_config.py'))
         if args.cfg_options is not None:
             cfg.merge_from_dict(args.cfg_options)
 
         # Build the recognizer from a config file and checkpoint file/url
-        model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_14_20_T.pth'), device=args.device)
-        pred_result = inference_recognizer(model,"545.mp4")
+        model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_9_30_T.pth'), device=args.device)
+        pred_result = inference_recognizer(model,os.path.expanduser("~/vids/99.mp4"))
 
         pred_scores = pred_result.pred_scores.item.tolist()
         score_tuples = tuple(zip(range(len(pred_scores)), pred_scores))
         score_sorted = sorted(score_tuples, key=itemgetter(1), reverse=True)
         top5_label = score_sorted[:5]
 
-        labels = open(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/label_names.txt')).readlines()
+        labels = open(os.path.expanduser('~/MMA_2/c_files/label_names.txt')).readlines()
         labels = [x.strip() for x in labels]
         results = [(labels[k[0]], k[1]) for k in top5_label]
         prediction=results[0][0]

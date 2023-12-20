@@ -47,9 +47,9 @@ if __name__ == "__main__":
     # Check if the video file has a file extension.
     if file_extension:
       # Generate a new output file name.
-      output_file_name = str(int(file_name) + 44) + file_extension
+      output_file_name = str(int(file_name) + 59) + file_extension
       output_path = os.path.join(os.path.expanduser("~/vids1"), output_file_name)
 
-      change_hue(video_path, output_path, 86)
+      change_hue(video_path, output_path, 73)
     else:
       print("Skipping video file", video_file, "because it does not have a file extension.")

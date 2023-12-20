@@ -128,8 +128,8 @@ def main1(queue):
     while True:
 
         if os.path.getsize(os.path.expanduser(video_path)) > 0:
-            if (round(time.time()-s)%10==0):
-                print("ba")
+            if (int(time.time()-s)%10==0):
+                #print("ba")
                 args = parse_args()
 
                 cfg = Config.fromfile(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/demo_config.py'))
@@ -137,7 +137,7 @@ def main1(queue):
                     cfg.merge_from_dict(args.cfg_options)
 
                 # Build the recognizer from a config file and checkpoint file/url
-                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_14_20_T.pth'), device=args.device)
+                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_120_28_T.pth'), device=args.device)
                 pred_result = inference_recognizer(model, os.path.expanduser('~/buffer/read.mkv'))
 
                 pred_scores = pred_result.pred_scores.item.tolist()
@@ -149,6 +149,8 @@ def main1(queue):
                 labels = [x.strip() for x in labels]
                 results = [(labels[k[0]], k[1]) for k in top5_label]
                 prediction = results[0][0]
+                queue.put(prediction)
+                print("predicted")
                 print('The top-5 labels with corresponding scores are:')
                 for result in results:
                     print(f'{result[0]}: ', result[1])
@@ -173,7 +175,10 @@ def main1(queue):
                         font_scale=args.font_scale,
                         font_color=args.font_color,
                         target_resolution=args.target_resolution)
-                    queue.put(prediction)
+                continue
+                #time.sleep(1)
+        #     else:
+        #         queue.put("nien")
         else:
             queue.put("ba")
 
@@ -182,7 +187,7 @@ def writer(queue):
     cap=cv2.VideoCapture(0)
     #cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
     # cap2=cv2.VideoCapture("read.mkv")
-    n = 1
+    n = 0
     fps = 15
 
     width = 640
@@ -192,26 +197,24 @@ def writer(queue):
     output_directory = os.path.expanduser("~/buffer")
     os.makedirs(output_directory, exist_ok=True)
     frame_counter = 0
-    output_filename2 = "read.mkv"
-    output_path2 = os.path.join(output_directory, output_filename2)
-    out2 = cv2.VideoWriter(output_path2, fourcc, fps, (width, height))
+
     s = time.time()
-    prediction="ba"
+    #prediction="ba"
     stack1 = deque(maxlen=90)
 
     while True:
-        print("ga")
+        print("gaxaefefaevaedawd")
         ret, frame = cap.read()
 
         stack1.append(frame)
         stack2.append(frame)
-        if (int(time.time() - s) % 5 == 0):
+        if (int(time.time() - s) % 3 == 0 and int(time.time() - s) % 10!=0):
             output_filename2 = "read.mkv"
             output_path2 = os.path.join(output_directory, output_filename2)
             out2 = cv2.VideoWriter(output_path2, fourcc, fps, (width, height))
             print("writing")
-            for frame in stack2:
-                out2.write(frame)
+            for frame2 in stack2:
+                out2.write(frame2)
             out2.release()
         prediction = queue.get()
         print(prediction)
@@ -221,8 +224,8 @@ def writer(queue):
             output_path = os.path.join(output_directory, output_filename)
             out = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
 
-            for frame in stack1:
-                out.write(frame)
+            for frame1 in stack1:
+                out.write(frame1)
             out.release()
 
 

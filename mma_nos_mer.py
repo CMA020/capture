@@ -348,7 +348,7 @@ def main():
         cfg.merge_from_dict(args.cfg_options)
 
     # Build the recognizer from a config file and checkpoint file/url
-    model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_14_20_T.pth')
+    model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_147_25_T.pth')
                             , device=args.device)
     # camera = cv2.VideoCapture(args.camera_id)
     data = dict(img_shape=None, modality='RGB', label=-1)
