@@ -6,6 +6,7 @@ from typing import Optional, Tuple
 import os
 import cv2
 import time
+import torch
 import torch.multiprocessing as mp
 from mmengine import Config, DictAction
 from collections import deque
@@ -123,14 +124,16 @@ def main1(queue):
     output_directory = os.path.expanduser("~/buffer")
     os.makedirs(output_directory, exist_ok=True)
     frame_counter = 0
-    video_path = "~/buffer/read.mkv"
+    #video_path = "~/buffer/read.mkv"
     s=time.time()
     width = 1920
     height = 1080
     prediction="ba"
     while True:
-        if os.path.getsize(os.path.expanduser(video_path)) > 0:
-            if (int(time.time()-s)%10==0):
+
+        if (int(time.time()-s)%10==0 and os.path.exists(os.path.expanduser('~/buffer/read.mkv')) ):
+            if os.path.getsize(os.path.expanduser("~/buffer/read.mkv") )> 0:
+
                 #print("ba")
                 args = parse_args()
                 cfg = Config.fromfile(os.path.expanduser('~/MMA_2/c_files/demo_config.py'))
@@ -150,7 +153,12 @@ def main1(queue):
                 labels = [x.strip() for x in labels]
                 results = [(labels[k[0]], k[1]) for k in top5_label]
                 prediction = results[0][0]
-                queue.put(prediction)
+                if prediction == "goal":
+                    queue[0] = 1
+                else :
+                    queue[0] = 0
+
+
                 print("predicted")
                 print('The top-5 labels with corresponding scores are:')
                 for result in results:
@@ -182,6 +190,8 @@ def main1(queue):
         #         queue.put("nien")
         # else:
         #     queue.put("ba")
+        else:
+            queue[0] = 0
 
 
 def writer(queue):
@@ -220,17 +230,17 @@ def writer(queue):
                 out2.write(frame2)
             out2.release()
         try:
-            prediction = queue.get_nowait()
+            prediction = queue[0]
         except Empty:
             # Handle the case where the queue is empty
             #+print("Queue is empty, no prediction available.")
-            prediction = "nogoal"
+            prediction = 0
         # Continue with the rest of your program, even if the queue is empty
         # ...
         # Check if prediction is available
         if prediction is not None:
             # Process the prediction
-            if (prediction == "goal"):
+            if (prediction == 1):
                 n += 1  # Increment the filename counter
                 output_filename = f"{n}.mkv"
                 output_path = os.path.join(output_directory, output_filename)
@@ -243,7 +253,8 @@ def writer(queue):
 
 if __name__ == '__main__':
     mp.set_start_method('spawn')
-    queue = mp.Queue()
+    queue =torch.zeros(10, device='cuda').share_memory_()
+    #queue = mp.Queue()
     s = mp.Process(target=main1, args=(queue,))
     m = mp.Process(target=writer, args=(queue,))
     m.start()
