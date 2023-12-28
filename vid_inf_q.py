@@ -15,6 +15,7 @@ stack2 = deque(maxlen=75)
 stack1 = deque(maxlen=225)
 from queue import Empty
 
+
 def parse_args():
     parser = argparse.ArgumentParser(description='MMAction2 demo')
     #parser.add_argument('config', help='test config file path')
@@ -29,7 +30,7 @@ def parse_args():
         'in xxx=yyy format will be merged into config file. For example, '
         "'--cfg-options model.backbone.depth=18 model.backbone.with_cp=True'")
     parser.add_argument(
-        '--device', type=str, default='cpu', help='CPU/CUDA device option')
+        '--device', type=str, default='cuda:0', help='CPU/CUDA device option')
     parser.add_argument(
         '--fps',
         default=30,
@@ -133,12 +134,12 @@ def main1(queue):
                 #print("ba")
                 args = parse_args()
 
-                cfg = Config.fromfile(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/demo_config.py'))
+                cfg = Config.fromfile(os.path.expanduser('~/MMA_2/c_files/demo_config.py'))
                 if args.cfg_options is not None:
                     cfg.merge_from_dict(args.cfg_options)
 
                 # Build the recognizer from a config file and checkpoint file/url
-                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_147_25_T.pth'), device=args.device)
+                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_102_33_T.pth'), device=args.device)
                 pred_result = inference_recognizer(model, os.path.expanduser('~/buffer/read.mkv'))
 
                 pred_scores = pred_result.pred_scores.item.tolist()
@@ -146,7 +147,7 @@ def main1(queue):
                 score_sorted = sorted(score_tuples, key=itemgetter(1), reverse=True)
                 top5_label = score_sorted[:5]
 
-                labels = open(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/label_names.txt')).readlines()
+                labels = open(os.path.expanduser('~/MMA_2/c_files/label_names.txt')).readlines()
                 labels = [x.strip() for x in labels]
                 results = [(labels[k[0]], k[1]) for k in top5_label]
                 prediction = results[0][0]

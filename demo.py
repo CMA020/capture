@@ -8,8 +8,7 @@ from mmengine import Config, DictAction
 
 from mmaction.apis import inference_recognizer, init_recognizer
 from mmaction.visualization import ActionVisualizer
-import multiprocessing
-
+import torch.multiprocessing as mp
 def parse_args():
     parser = argparse.ArgumentParser(description='MMAction2 demo')
     #parser.add_argument('config', help='test config file path')
@@ -24,7 +23,7 @@ def parse_args():
         'in xxx=yyy format will be merged into config file. For example, '
         "'--cfg-options model.backbone.depth=18 model.backbone.with_cp=True'")
     parser.add_argument(
-        '--device', type=str, default='cpu', help='CPU/CUDA device option')
+        '--device', type=str, default='cuda:0', help='CPU/CUDA device option')
     parser.add_argument(
         '--fps',
         default=30,
@@ -119,8 +118,8 @@ def main():
             cfg.merge_from_dict(args.cfg_options)
 
         # Build the recognizer from a config file and checkpoint file/url
-        model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_9_30_T.pth'), device=args.device)
-        pred_result = inference_recognizer(model,os.path.expanduser("~/vids/99.mp4"))
+        model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_102_33_T.pth'), device=args.device)
+        pred_result = inference_recognizer(model,os.path.expanduser("~/capture/131.mp4"))
 
         pred_scores = pred_result.pred_scores.item.tolist()
         score_tuples = tuple(zip(range(len(pred_scores)), pred_scores))
@@ -158,7 +157,8 @@ def main():
 
 
 if __name__ == '__main__':
-    s = multiprocessing.Process(target=main, args=())
+    mp.set_start_method('spawn')
+    s = mp.Process(target=main, args=())
 
 
 
