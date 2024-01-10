@@ -18,7 +18,7 @@ import torch
 
 
 stack1 = deque(maxlen=225)
-model = YOLO(os.path.expanduser('~/Downloads/D_1920_12_22(0289).pt'))
+model = YOLO(os.path.expanduser('~/Downloads/P_1920_31_4.pt'))
 #cap = cv2.VideoCapture(0)
 
 cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
@@ -59,17 +59,17 @@ def camera1():
         ret, frame = cap.read()
         print("camera1")
         frame_counter += 1  # Increment the frame counter
-        gray_image = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        edges = cv2.Canny(gray_image, threshold1, threshold2)
-        bgr_image = np.zeros((edges.shape[0], edges.shape[1], 3), dtype=np.uint8)
-
-        # Set all three channels (B, G, and R) to the same values as the grayscale channel
-        bgr_image[:, :, 0] = edges  # Blue channel
-        bgr_image[:, :, 1] = edges  # Green channel
-        bgr_image[:, :, 2] = edges  # Re
+        # gray_image = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        # edges = cv2.Canny(gray_image, threshold1, threshold2)
+        # bgr_image = np.zeros((edges.shape[0], edges.shape[1], 3), dtype=np.uint8)
+        #
+        # # Set all three channels (B, G, and R) to the same values as the grayscale channel
+        # bgr_image[:, :, 0] = edges  # Blue channel
+        # bgr_image[:, :, 1] = edges  # Green channel
+        # bgr_image[:, :, 2] = edges  # Re
         # Process the frame only when the counter is divisible by 3
         if frame_counter % 3 == 0:
-            model.predict(bgr_image, save=True, show=True)
+            model.predict(frame, save=True, show=True)
             cv2.imshow("asd",frame)
 
 

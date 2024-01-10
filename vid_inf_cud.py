@@ -131,17 +131,17 @@ def main1(queue):
     prediction="ba"
     while True:
 
-        if (int(time.time()-s)%10==0 and os.path.exists(os.path.expanduser('~/buffer/read.mkv')) ):
-            if os.path.getsize(os.path.expanduser("~/buffer/read.mkv") )> 0:
+        if os.path.getsize(os.path.expanduser("~/buffer/read.mkv")) > 0:
+            if (int(time.time() - s) % 8 == 0 and os.path.exists(os.path.expanduser('~/buffer/read.mkv'))):
 
-                #print("ba")
+                print("ba")
                 args = parse_args()
                 cfg = Config.fromfile(os.path.expanduser('~/MMA_2/c_files/demo_config.py'))
                 if args.cfg_options is not None:
                     cfg.merge_from_dict(args.cfg_options)
 
                 # Build the recognizer from a config file and checkpoint file/url
-                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_102_33_T.pth'), device=args.device)
+                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_99_34_T.pth'), device=args.device)
                 pred_result = inference_recognizer(model, os.path.expanduser('~/buffer/read.mkv'))
 
                 pred_scores = pred_result.pred_scores.item.tolist()
@@ -215,13 +215,13 @@ def writer(queue):
     stack1 = deque(maxlen=150)
 
     while True:
-        print("ga")
+        #print("ga")
         ret, frame = cap.read()
         cv2.imshow("frame",frame)
         cv2.waitKey(1)
         stack1.append(frame)
         stack2.append(frame)
-        if (int(time.time() - s) % 3 == 0 and int(time.time() - s) % 10!=0):
+        if (int(time.time() - s) % 3 == 0 and int(time.time() - s) % 8!=0):
             output_filename2 = "read.mkv"
             output_path2 = os.path.join(output_directory, output_filename2)
             out2 = cv2.VideoWriter(output_path2, fourcc, fps, (width, height))
