@@ -118,8 +118,8 @@ def main():
             cfg.merge_from_dict(args.cfg_options)
 
         # Build the recognizer from a config file and checkpoint file/url
-        model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_102_33_T.pth'), device=args.device)
-        pred_result = inference_recognizer(model,os.path.expanduser("~/capture/131.mp4"))
+        model = init_recognizer(cfg, os.path.expanduser('~/Downloads/best_33_T.pth'), device=args.device)
+        pred_result = inference_recognizer(model,os.path.expanduser("~/Downloads/vids/11.mp4"))
 
         pred_scores = pred_result.pred_scores.item.tolist()
         score_tuples = tuple(zip(range(len(pred_scores)), pred_scores))

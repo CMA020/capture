@@ -141,7 +141,7 @@ def main1(queue):
                     cfg.merge_from_dict(args.cfg_options)
 
                 # Build the recognizer from a config file and checkpoint file/url
-                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_99_34_T.pth'), device=args.device)
+                model = init_recognizer(cfg, os.path.expanduser('~/Downloads/epoch_102_33_T.pth'), device=args.device)
                 pred_result = inference_recognizer(model, os.path.expanduser('~/buffer/read.mkv'))
 
                 pred_scores = pred_result.pred_scores.item.tolist()

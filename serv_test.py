@@ -10,11 +10,10 @@ def rotateservo(pin,angle):
     sleep(0.015)
 
 if __name__ == '__main__':
+
     while True:
-        while True:
-
-
-            rotateservo(10,0)
+        pos = pos + 2
+        rotateservo(10,pos)
 
 
 
