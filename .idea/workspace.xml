@@ -5,12 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73a85d21-6bc5-4a3c-b194-a9a30dfb54f5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/vid_inf_serv.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Tracknet/track.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/vid_bb.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/yol_test_bb.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/yolo_t.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Servo_control.py" beforeDir="false" afterPath="$PROJECT_DIR$/Servo_control.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo.py" beforeDir="false" afterPath="$PROJECT_DIR$/demo.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/serv_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/serv_test.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/vid_inf_cud.py" beforeDir="false" afterPath="$PROJECT_DIR$/vid_inf_cud.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vid_inf_serv.py" beforeDir="false" afterPath="$PROJECT_DIR$/vid_inf_serv.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/yo_det.py" beforeDir="false" afterPath="$PROJECT_DIR$/yo_det.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,12 +42,16 @@
     &quot;Python.Servo_control.executor&quot;: &quot;Run&quot;,
     &quot;Python.serv_test.executor&quot;: &quot;Run&quot;,
     &quot;Python.vid_inf_serv.executor&quot;: &quot;Run&quot;,
+    &quot;Python.yo_det.executor&quot;: &quot;Run&quot;,
+    &quot;Python.yol_mul_serv.executor&quot;: &quot;Run&quot;,
+    &quot;Python.yol_test_bb.executor&quot;: &quot;Run&quot;,
+    &quot;Python.yolo_t.executor&quot;: &quot;Run&quot;,
     &quot;Python.yolo_test.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/cma/ESP_control&quot;
+    &quot;last_opened_file_path&quot;: &quot;/home/cma/tennis-tracking&quot;
   }
 }</component>
   <component name="RunManager" selected="Python.capture6">
@@ -104,7 +109,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-5a2391486177-d3b881c8e49f-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-233.13763.11" />
+        <option value="bundled-python-sdk-09665e90c3a7-d3b881c8e49f-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-233.15026.15" />
       </set>
     </attachedChunks>
   </component>
