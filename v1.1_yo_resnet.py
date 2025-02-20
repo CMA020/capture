@@ -9,7 +9,7 @@ import torch.nn as nn
 import multiprocessing as mp
 from queue import Empty
 from collections import deque
-
+import heapq
 # YOLO model setup
 model = YOLO(os.path.expanduser('/home/cma/capture/P_1920_30_3.pt'))
 
@@ -186,6 +186,10 @@ if __name__ == '__main__':
     save_pending = False
     frames_after_prediction = 0
     video_counter = 0
+    
+    # Buffer to reorder frames
+    frame_buffer = []
+    next_frame_to_process = 1
 
     try:
         while True:
@@ -195,19 +199,28 @@ if __name__ == '__main__':
                     print("Received end signal from save queue")
                     break
                 frame_count, img, prediction = item
-                frame_stack.append(img)
-
-                if prediction == 0:
-                    save_pending = True
-                    frames_after_prediction = 0
                 
-                if save_pending:
-                    frames_after_prediction += 1
-                    if frames_after_prediction >= 45:
-                        video_counter += 1
-                        save_video(frame_stack, video_counter, shape)
-                        save_pending = False
+                # Add frame to buffer
+                heapq.heappush(frame_buffer, (frame_count, img, prediction))
+                
+                # Process frames in order
+                while frame_buffer and frame_buffer[0][0] == next_frame_to_process:
+                    _, img, prediction = heapq.heappop(frame_buffer)
+                    frame_stack.append(img)
+
+                    if prediction == 0:
+                        save_pending = True
                         frames_after_prediction = 0
+                    
+                    if save_pending:
+                        frames_after_prediction += 1
+                        if frames_after_prediction >= 45:
+                            video_counter += 1
+                            save_video(frame_stack, video_counter, shape)
+                            save_pending = False
+                            frames_after_prediction = 0
+
+                    next_frame_to_process += 1
 
                 if frame_count % 100 == 0:
                     print(f"Processed {frame_count} frames in main loop")

@@ -9,9 +9,9 @@ from torchvision import transforms
 from PIL import Image
 import torch.nn as nn
 from collections import deque
-
+import time
 # YOLO model setup
-model = YOLO(os.path.expanduser('/home/cma/capture/P_1920_30_3.pt'))
+model = YOLO(os.path.expanduser("/home/cma/capture/last_1920_FB_2_26.pt"))
 
 # Print YOLO class names and indexes
 print("YOLO Class Names and Indexes:")
@@ -22,7 +22,7 @@ for idx, class_name in enumerate(model.names.values()):
 resnet50 = models.resnet50(pretrained=False)
 num_ftrs = resnet50.fc.in_features
 resnet50.fc = nn.Linear(num_ftrs, 2)
-saved_state_dict = torch.load('/home/cma/capture/best_model_goal_3.pth')
+saved_state_dict = torch.load('/home/cma/capture/best_model_goal_4.pth')
 resnet50.load_state_dict(saved_state_dict)
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 resnet50 = resnet50.to(device)
@@ -42,7 +42,9 @@ transformers = transforms.Compose([
 # board.digital[pin].mode = SERVO
 
 # Global variables
-vid = cv2.VideoCapture('/home/cma/capture/manc.mp4')
+#vid = cv2.VideoCapture('/home/cma/capture/og_capture/VID_20240714_213315.mp4')
+vid=cv2.VideoCapture("/home/cma/capture/Barcelona 5 x 0 Real Madrid ● La Liga 10_11 Extended Goals & Highlights HD.mp4")
+goal_counter=0
 frame_counter = 0
 rows, cols = 0, 0
 pos = 90
@@ -79,7 +81,7 @@ def predict(img):
 
             print(f"Detected: Index {cls}: {model.names[cls]}")
 
-            if cls == 2:  # Store coordinates of class 1 object
+            if cls == 1:  # Store coordinates of class 1 object
                 class1_coords = (x, y, w, h)
                 print("post")
             if cls == 0:  # Person class
@@ -112,7 +114,7 @@ def predict(img):
 
 def process_with_resnet(img, coords):
     global last_resnet_prediction_frame
-
+    global goal_counter
     x, y, w, h = coords
     x1, y1 = max(0, x - int(w * 0.7)), max(0, y - int(h * 0.4))
     x2, y2 = min(cols, x + int(w * 1.7)), min(rows, y + int(h * 1.4))
@@ -127,8 +129,14 @@ def process_with_resnet(img, coords):
         predicted_class = predicted.item()
     print("insideres")
     print(f"ResNet prediction: {predicted_class}")
+    output_directory="/home/cma/capture/goal_preds"
     
     if predicted_class == 0:
+        goal_counter += 1
+        output_filename = f"goal_{goal_counter}.jpg"
+        output_path = os.path.join(output_directory, output_filename)
+        cv2.imwrite(output_path, img)
+        print(f"Saved goal frame: {output_filename}")
         last_resnet_prediction_frame = frame_counter
         
     return predicted_class
@@ -146,29 +154,44 @@ def save_video(frames, counter):
 
 if __name__ == '__main__':
     save_pending = False  # Flag to indicate if we're waiting to save
+    start_time = time.time()  # Record the start time
+    frame_count = 0  # Counter for processed frames
     
-    while True:
-        ret, img = vid.read()
-        if not ret:
-            break
+    try:
+        while True:
+            ret, img = vid.read()
+            if not ret:
+                break
 
-        rows, cols, _ = img.shape
-        frame_stack.append(img)
+            frame_count += 1  # Increment frame counter
+            rows, cols, _ = img.shape
+            frame_stack.append(img)
 
-        frame_counter += 1
-        if frame_counter % 4 == 0:
-            prediction = predict(img)
-            if prediction == 0:  # If ResNet predicts class 0
-                save_pending = True
-                frames_after_prediction = 0
-            
-        if save_pending:
-            frames_after_prediction += 1
-            if frames_after_prediction >= 45:
-                video_counter += 1
-                save_video(frame_stack, video_counter)
-                save_pending = False
-                frames_after_prediction = 0
+            frame_counter += 1
+            if frame_counter % 4 == 0:
+                prediction = predict(img)
+                if prediction == 0:  # If ResNet predicts class 0
+                    save_pending = True
+                    frames_after_prediction = 0
+                
+            if save_pending:
+                frames_after_prediction += 1
+                if frames_after_prediction >= 45:
+                    video_counter += 1
+                    save_video(frame_stack, video_counter)
+                    save_pending = False
+                    frames_after_prediction = 0
 
-    vid.release()
-    cv2.destroyAllWindows()
+    except Exception as e:
+        print(f"An error occurred: {e}")
+    finally:
+        end_time = time.time()  # Record the end time
+        total_time = end_time - start_time
+        fps = frame_count / total_time
+        
+        print(f"Total processing time: {total_time:.2f} seconds")
+        print(f"Total frames processed: {frame_count}")
+        print(f"Average FPS: {fps:.2f}")
+        
+        vid.release()
+        cv2.destroyAllWindows()

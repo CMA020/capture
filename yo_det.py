@@ -27,7 +27,7 @@ import torch
 
 
 stack1 = deque(maxlen=225)
-model = YOLO(os.path.expanduser('~/Pictures/last_BBM_8_14.pt'))
+model = YOLO(os.path.expanduser('/home/cma/capture/last_1920_FB_2_26.pt'))
 #cap = cv2.VideoCapture(0)
 
 cap = cv2.VideoCapture(os.path.expanduser('~/Pictures/1.webm'))
