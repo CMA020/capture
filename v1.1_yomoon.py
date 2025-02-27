@@ -18,7 +18,7 @@ moondream_model = AutoModelForCausalLM.from_pretrained(
     revision="2025-01-09",
     trust_remote_code=True,
     torch_dtype="auto",
-    #device_map={"": "cuda"} # Uncomment this line to use GPU
+    device_map={"": "cuda"} # Uncomment this line to use GPU
 )
 
 # Global variables
