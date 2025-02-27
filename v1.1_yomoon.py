@@ -89,7 +89,7 @@ def process_with_moondream(img, coords):
     # Extract the answer and convert to lowercase before comparing
     answer = response['answer'].strip().lower()
     first_part = answer.split(',')[0]
-    
+    print(first_part , " C'est la prediction ")
     # Determine prediction class (0 for goal, 1 for no goal)
     predicted_class = 0 if first_part == "yes" else 1
     
@@ -105,6 +105,7 @@ def process_with_moondream(img, coords):
             output_filename = f"goal_{goal_counter}.jpg"
             output_path = os.path.join(output_directory, output_filename)
             cv2.imwrite(output_path, img)
+            print("gooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooool")
             return 0  # Return 0 to trigger video saving
     
     return predicted_class
