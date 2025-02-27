@@ -8,7 +8,8 @@ from collections import deque
 from transformers import AutoModelForCausalLM
 
 # YOLO model setup
-model = YOLO(os.path.expanduser("/content/drive/MyDrive/capture/last_1920_FB_2_26.pt"))
+#model = YOLO(os.path.expanduser("/content/drive/MyDrive/capture/last_1920_FB_2_26.pt"))
+model = YOLO(os.path.expanduser("/content/drive/MyDrive/capture/last_p2s_12_7.pt"))
 
 # Moondream model setup
 torch.cuda.empty_cache()
