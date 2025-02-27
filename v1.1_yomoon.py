@@ -33,7 +33,7 @@ last_person_coords = None
 frame_stack = deque(maxlen=150)
 
 # Prediction window for tracking last 10 predictions - changed from 4 to 10
-prediction_window = deque(maxlen=10)
+prediction_window = deque(maxlen=20)
 
 # Video saving setup
 fourcc = cv2.VideoWriter_fourcc(*"XVID")
@@ -97,9 +97,9 @@ def process_with_moondream(img, coords):
     prediction_window.append(predicted_class)
     
     # Check if we have enough predictions and if at least 7 are goals (changed from 3 to 7)
-    if len(prediction_window) == 10:
+    if len(prediction_window) == 20:
         goal_count = sum(1 for pred in prediction_window if pred == 0)
-        if goal_count >= 7:
+        if goal_count >= 14:
             goal_counter += 1
             output_directory = "/content/capture/goal_preds"
             output_filename = f"goal_{goal_counter}.jpg"
