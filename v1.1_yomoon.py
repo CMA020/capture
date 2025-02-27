@@ -37,7 +37,7 @@ prediction_window = deque(maxlen=10)
 
 # Video saving setup
 fourcc = cv2.VideoWriter_fourcc(*"XVID")
-output_directory = os.path.expanduser("~/buffer")
+output_directory = os.path.expanduser("/content/test")
 os.makedirs(output_directory, exist_ok=True)
 video_counter = 0
 
