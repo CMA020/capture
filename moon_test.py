@@ -1,17 +1,29 @@
 from transformers import AutoModelForCausalLM
 from PIL import Image
+import torch
 
+torch.cuda.empty_cache()
+
+# Load the model
 model = AutoModelForCausalLM.from_pretrained(
     "vikhyatk/moondream2",
     revision="2025-01-09",
     trust_remote_code=True,
-    # Uncomment to run on GPU.
-    device_map={"": "cuda"}
+    torch_dtype="auto",
+    #device_map={"": "cuda"} # Uncomment this line to use GPU
 )
 
-image = Image.open('/home/cma/capture/no_goal_data_cropped/148.jpg')
+# Load the image
+image_path = "/home/cma/capture/goal_data_vccropeed/172.jpg"
+image = Image.open(image_path)
+
+# Encode the image
 enc_image = model.encode_image(image)
-print(model.query(enc_image, "Is the ball in the goal "))
-# Visual Querying
-# print("\nVisual query: 'How many people are in the image?'")
-# print(model.query(image, "How many people are in the image?")["answer"])
+
+# Query the model
+response = model.query(enc_image, "Is the ball in the goal ")
+print(response)
+# Extract only the part before the first comma
+answer = response['answer'].strip()
+first_part = answer.split(',')[0]
+print(first_part)
