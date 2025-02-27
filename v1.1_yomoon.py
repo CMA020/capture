@@ -8,7 +8,7 @@ from collections import deque
 from transformers import AutoModelForCausalLM
 
 # YOLO model setup
-model = YOLO(os.path.expanduser("/home/cma/capture/last_1920_FB_2_26.pt"))
+model = YOLO(os.path.expanduser("/content/drive/MyDrive/capture/last_1920_FB_2_26.pt"))
 
 # Moondream model setup
 torch.cuda.empty_cache()
@@ -21,7 +21,7 @@ moondream_model = AutoModelForCausalLM.from_pretrained(
 )
 
 # Global variables
-vid = cv2.VideoCapture("/home/cma/capture/manc.mp4")
+vid = cv2.VideoCapture("/content/drive/MyDrive/capture/manc.mp4")
 goal_counter = 0
 frame_counter = 0
 rows, cols = 0, 0
@@ -100,7 +100,7 @@ def process_with_moondream(img, coords):
         goal_count = sum(1 for pred in prediction_window if pred == 0)
         if goal_count >= 7:
             goal_counter += 1
-            output_directory = "/home/cma/capture/goal_preds"
+            output_directory = "/content/drive/MyDrive/capture/goal_preds"
             output_filename = f"goal_{goal_counter}.jpg"
             output_path = os.path.join(output_directory, output_filename)
             cv2.imwrite(output_path, img)
