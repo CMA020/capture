@@ -137,7 +137,7 @@ if __name__ == '__main__':
             frame_stack.append(img)
 
             frame_counter += 1
-            if frame_counter % 4 == 0:
+            if frame_counter % 10 == 0:
                 prediction = predict(img)
                 if prediction == 0:  # If Moondream predicts goal
                     save_pending = True

@@ -14,14 +14,16 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 
 # Load the image
-image_path = "/home/cma/capture/goal_data_vccropeed/172.jpg"
+image_path = "/home/cma/capture/t.png"
 image = Image.open(image_path)
 
 # Encode the image
 enc_image = model.encode_image(image)
 
 # Query the model
+
 response = model.query(enc_image, "Is the ball in the goal ")
+# response = model.query(enc_image, " spot the football   ")
 print(response)
 # Extract only the part before the first comma
 answer = response['answer'].strip()

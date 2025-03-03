@@ -3,8 +3,6 @@ import os
 import cv2
 import numpy as np
 import multiprocessing
-
-
 import time
 from collections import deque
 
@@ -15,13 +13,11 @@ out = None
 msg="he"
 import torch
 
-
-
 stack1 = deque(maxlen=225)
-model = YOLO(os.path.expanduser('~/Downloads/P_1920_31_4.pt'))
+model = YOLO(os.path.expanduser('/home/cma/capture/last_p2s_12_7.pt'))
 #cap = cv2.VideoCapture(0)
 
-cap = cv2.VideoCapture(os.path.expanduser('~/catkin_ws/src/urdf_config7/scripts/manc.mp4'))
+cap = cv2.VideoCapture(os.path.expanduser('/home/cma/capture/manc.mp4'))
 def predict(img):
     print("helo")
 
