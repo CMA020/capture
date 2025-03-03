@@ -99,7 +99,7 @@ def process_with_moondream(img, coords):
     # Check if we have enough predictions and if at least 7 are goals (changed from 3 to 7)
     if len(prediction_window) == 20:
         goal_count = sum(1 for pred in prediction_window if pred == 0)
-        if goal_count >= 14:
+        if goal_count >= 18:
             goal_counter += 1
             output_directory = "/content/capture/goal_preds"
             output_filename = f"goal_{goal_counter}.jpg"
@@ -137,7 +137,7 @@ if __name__ == '__main__':
             frame_stack.append(img)
 
             frame_counter += 1
-            if frame_counter % 10 == 0:
+            if frame_counter % 6 == 0:
                 prediction = predict(img)
                 if prediction == 0:  # If Moondream predicts goal
                     save_pending = True
