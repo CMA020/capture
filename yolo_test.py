@@ -14,10 +14,14 @@ msg="he"
 import torch
 
 stack1 = deque(maxlen=225)
-model = YOLO(os.path.expanduser('/home/cma/capture/last_p2s_12_7.pt'))
+# model = YOLO(os.path.expanduser('/home/cma/capture/last_p2s_12_7.pt'))
+model = YOLO(os.path.expanduser('/home/cma/Downloads/best_1_p2m.pt'))
+
+
 #cap = cv2.VideoCapture(0)
 
-cap = cv2.VideoCapture(os.path.expanduser('/home/cma/capture/manc.mp4'))
+cap = cv2.VideoCapture(os.path.expanduser('/home/cma/Downloads/real10.mp4'))
+
 def predict(img):
     print("helo")
 
@@ -65,8 +69,8 @@ def camera1():
         # bgr_image[:, :, 2] = edges  # Re
         # Process the frame only when the counter is divisible by 3
         if frame_counter % 3 == 0:
-            model.predict(frame, save=True, show=True)
-            cv2.imshow("asd",frame)
+            model.predict(frame, save=False, show=True)
+            #cv2.imshow("asd",frame)
 
 
 if __name__ == '__main__':

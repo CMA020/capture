@@ -16,10 +16,10 @@ def process_annotations(train_dir):
         valid_lines = [line for line in lines if line.strip().startswith(('0', '1'))]
         
         # Remove lines starting with 0
-        new_lines = [line for line in valid_lines if not line.strip().startswith('0')]
+        new_lines = [line for line in valid_lines if not line.strip().startswith('1')]
         
         # Check if class 1 is present in any line
-        class_1_present = any(line.strip().startswith('1') for line in new_lines)
+        class_1_present = any(line.strip().startswith('0') for line in new_lines)
         
         if not class_1_present:
             # Delete the annotation file
@@ -29,6 +29,7 @@ def process_annotations(train_dir):
             # Delete the corresponding image file
             image_name = os.path.splitext(os.path.basename(annotation_file))[0]
             image_extensions = ['.jpg', '.jpeg', '.png', '.bmp']
+            
             for ext in image_extensions:
                 image_path = os.path.join(images_dir, image_name + ext)
                 if os.path.exists(image_path):
@@ -42,5 +43,5 @@ def process_annotations(train_dir):
             print(f"Updated annotation file: {annotation_file}")
 
 if __name__ == "__main__":
-    train_directory = os.path.expanduser("~/fifa_post.v1i.yolov8/valid")
+    train_directory = os.path.expanduser("/home/cma/Downloads/capture_yolo.v7i.yolov7pytorch/train")
     process_annotations(train_directory)

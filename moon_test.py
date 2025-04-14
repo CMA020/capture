@@ -14,7 +14,7 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 
 # Load the image
-image_path = "/home/cma/capture/t.png"
+image_path = "/home/cma/capture/t3.png"
 image = Image.open(image_path)
 
 # Encode the image
