@@ -4,9 +4,9 @@ from ultralytics import YOLO
 from concurrent.futures import ThreadPoolExecutor
 
 # Paths
-MODEL_PATH = '/home/cma/capture/last_p2s_12_7.pt'
-IMAGE_DIR = '/home/cma/Downloads/capture_yolo.v7i.yolov7pytorch/train/images'
-OUTPUT_LABEL_DIR = '/home/cma/Downloads/capture_yolo.v7i.yolov7pytorch/train/labels_post'
+MODEL_PATH = '/home/cma/Downloads/best_1_p2m.pt'
+IMAGE_DIR = '/home/cma/Capture_data/v2/train/images'
+OUTPUT_LABEL_DIR = '/home/cma/Capture_data/v2/train/labels'
 
 # Create output directory if it doesn't exist
 os.makedirs(OUTPUT_LABEL_DIR, exist_ok=True)

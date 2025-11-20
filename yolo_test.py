@@ -14,8 +14,8 @@ msg="he"
 import torch
 
 stack1 = deque(maxlen=225)
-# model = YOLO(os.path.expanduser('/home/cma/capture/last_p2s_12_7.pt'))
-model = YOLO(os.path.expanduser('/home/cma/Downloads/best_1_p2m.pt'))
+model = YOLO(os.path.expanduser('/home/cma/capture/yolov8m-football.pt'))
+# model = YOLO(os.path.expanduser('/home/cma/Downloads/best_1_p2m.pt'))
 
 
 #cap = cv2.VideoCapture(0)
